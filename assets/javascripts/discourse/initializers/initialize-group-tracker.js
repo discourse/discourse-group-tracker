@@ -4,8 +4,6 @@ import { withPluginApi } from "discourse/lib/plugin-api";
 import Composer from "discourse/models/composer";
 import groupTrackerIcon from "discourse/plugins/discourse-group-tracker/lib/group-tracker-icon";
 
-const PLUGIN_ID = "discourse-group-tracker";
-
 function modifyTopicModel(api) {
   // used in the 'topic-list-before-status' connector
   api.addModelGetter("topic", "firstTrackedPostIcon", function () {
@@ -59,12 +57,6 @@ function addOptOutClassOnPost(api) {
 
 function addOptOutToggle(api) {
   const ALLOWED_COMPOSER_ACTIONS = [Composer.CREATE_TOPIC, Composer.REPLY];
-
-  api.modifyClass("component:composer-body", {
-    pluginId: PLUGIN_ID,
-
-    classNameBindings: ["composer.optedOut"],
-  });
 
   api.addModelMethod("composer", "groupTrackerOptOut", function (opts) {
     this.set("optedOut", opts.post && opts.post.opted_out);
